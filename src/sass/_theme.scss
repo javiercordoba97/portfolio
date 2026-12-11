@@ -1,0 +1,112 @@
+// ---- Dark theme overrides ----
+body {
+  background-color: $bg-dark;
+  color: $text-light;
+}
+
+#hero {
+  background: $bg-dark;
+  color: $text-light;
+
+  .hero-subtitle {
+    color: $text-muted;
+  }
+}
+
+#about {
+  background-color: $gradient-start;
+  background-image: linear-gradient(135deg, $gradient-start 0%, $gradient-end 100%);
+}
+
+#projects {
+  background-color: $bg-dark;
+  color: $text-light;
+
+  .dark-blue-text,
+  .project-wrapper__text-title,
+  .other-title {
+    color: $text-light;
+  }
+
+  .project-wrapper__text p:not(.project-tag),
+  .other-card p {
+    color: $text-muted;
+  }
+
+  .tech-list li {
+    background: rgba($secondary-color, 0.12);
+    color: $secondary-color;
+  }
+
+  .project-wrapper__image .thumbnail {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .project-placeholder {
+    background-image: linear-gradient(135deg, $bg-card 0%, $gradient-start 100%);
+  }
+
+  .other-card {
+    background: $bg-card;
+    border-color: rgba(255, 255, 255, 0.06);
+
+    h4 {
+      color: $text-light;
+    }
+
+    &:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  .more-github {
+    color: $text-muted;
+  }
+
+  .project-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: $bg-card;
+  }
+}
+
+#contact {
+  background-image: linear-gradient(135deg, $gradient-start 0%, $gradient-end 100%);
+}
+
+.footer {
+  background-color: $bg-footer;
+
+  &__text a {
+    background-color: $bg-footer;
+  }
+}
+
+// CV buttons (white outline, fill on hover)
+.cta-btn--spanish,
+.cta-btn--english {
+  color: $white-color;
+  border: 2px solid $white-color;
+  margin-right: 1.2rem;
+
+  &::after {
+    background: $white-color;
+  }
+
+  &:hover {
+    color: $gradient-start;
+    text-decoration: none;
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+#projects .section-title,
+#projects .section-title.dark-blue-text {
+  color: $text-light !important;
+}

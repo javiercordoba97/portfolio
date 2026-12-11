@@ -64,4 +64,26 @@ export const targetElements = [
       origin: "bottom",
     },
   },
+  {
+    element: ".hero-subtitle",
+    animation: {
+      delay: 750,
+      origin: window.innerWidth > 768 ? "left" : "bottom",
+    },
+  },
+  {
+    element: ".other-card",
+    animation: {
+      delay: 300,
+      origin: "bottom",
+      interval: 150,
+    },
+  },
+  {
+    element: ".more-github",
+    animation: {
+      delay: 300,
+      origin: "bottom",
+    },
+  },
 ];

@@ -38,3 +38,13 @@
     }
   }
 }
+
+// ---- Added: lead text ----
+#contact .contact-wrapper__lead {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+
+  @include respond(phone) {
+    font-size: 1.6rem;
+  }
+}

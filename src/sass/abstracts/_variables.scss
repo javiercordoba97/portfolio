@@ -1,6 +1,6 @@
 // COLORS
-$primary-color: #02aab0;
-$secondary-color: #00cdac;
+$primary-color: #14b8a6;
+$secondary-color: #2dd4bf;
 
 $white-color: #fff;
 
@@ -13,3 +13,12 @@ $dark-blue-text: #272341; // For Headings
 $default-font-size: 1.6rem;
 $big-font-size: 4rem;
 $mid-font-size: 2.5rem;
+
+// DARK THEME
+$bg-dark: #0b1220;        // hero and projects background
+$bg-card: #131c2e;        // cards
+$bg-footer: #060a14;
+$text-light: #e2e8f0;     // main text on dark
+$text-muted: #94a3b8;     // secondary text
+$gradient-start: #0f766e; // about / contact
+$gradient-end: #115e59;

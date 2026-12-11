@@ -86,3 +86,29 @@
     }
   }
 }
+
+// ---- Added: skills list with names ----
+#about .skills {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+
+  @include respond(tab-port-sm) {
+    justify-content: center;
+  }
+
+  li {
+    font-size: 1.4rem;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    background: rgba(255, 255, 255, 0.18);
+
+    i {
+      margin-right: 0.4rem;
+    }
+  }
+}
