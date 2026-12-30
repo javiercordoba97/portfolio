@@ -1,1 +1,19 @@
+# Portfolio de Javier Córdoba
 
+Sitio en español (`/`) y en inglés (`/en`). Next.js, TypeScript y CSS propio, sin librerías de componentes.
+
+```bash
+npm install
+npm run dev     # localhost:3000
+npm run build
+```
+
+## Dónde se cambia cada cosa
+
+- **Textos, proyectos, experiencia y links:** `lib/contenido.ts` (cada texto está en los dos idiomas).
+- **Videos:** `public/videos/<proyecto>.mp4` y su primera imagen `.jpg`. Pantalla: 1280 × 800. Celular: 600 × 1200. Sin sonido y de menos de 1 MB.
+- **Foto:** `public/javier.jpg`.
+- **CV:** los dos PDF de `public/`.
+- **Colores y letra:** al principio de `app/estilos.css`. El sitio es neutro y cada proyecto trae el color de su propia marca.
+
+Los videos se grabaron desde el código real de cada proyecto. El de Stock usa productos de ejemplo.

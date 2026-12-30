@@ -1,0 +1,113 @@
+/* El sitio es neutro. El color lo pone cada proyecto: amarillo de Magna,
+   azul de Stock, marrón de La Tranquera. */
+:root {
+  --niebla: #e9eef1;
+  --papel: #fbfcfd;
+  --marino: #15233b;
+  --marino-suave: #4a5a73;
+  --bordo: #7b2138;
+  --linea: #c6d0d8;
+  --magna: #ffcc00;
+  --stock: #1d4ed8;
+  --tranquera: #5a3423;
+  --margen: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 1.125rem/1.55 "Familjen Grotesk Variable", system-ui, sans-serif;
+  color: var(--marino); background: var(--niebla); overflow-x: clip;
+}
+a { color: inherit; }
+ul, ol { list-style: none; padding: 0; }
+img, video { display: block; width: 100%; height: auto; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+.ancho { max-width: 88rem; margin-inline: auto; padding-inline: var(--margen); }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--papel); padding: .5rem 1rem; }
+
+.barra { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.5rem; }
+.nombre { font-weight: 700; text-decoration: none; }
+.barra nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(1rem, 2vw, 1.75rem); }
+.barra nav a { text-decoration: none; padding-block: .25rem; }
+.barra nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.idioma { color: var(--bordo); font-weight: 600; }
+
+.enlace { text-underline-offset: .28em; text-decoration-thickness: 1.5px; font-weight: 600; }
+.enlace:hover { text-decoration-thickness: 3px; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.75rem; }
+.boton { background: var(--bordo); color: var(--papel); text-decoration: none; font-weight: 600; padding: .8rem 1.35rem; border-radius: 6px; }
+.boton:hover { background: var(--marino); }
+
+.inicio-texto { display: grid; gap: 2rem 4rem; padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem); }
+.inicio h1 { font-size: clamp(2.5rem, 5.4vw, 5.25rem); }
+.inicio-texto p { max-width: 34rem; }
+
+.inicio { overflow-x: clip; }
+/* Las tres pantallas a la misma altura, saliéndose de los dos bordes. */
+.tira { --alto: clamp(15rem, 34vw, 32rem); display: flex; justify-content: center; gap: clamp(.75rem, 1.6vw, 1.75rem); }
+.marco { display: block; overflow: hidden; background: var(--papel); }
+.pantalla { border-radius: 10px; aspect-ratio: 8 / 5; }
+.celular { border-radius: clamp(18px, 2.2vw, 34px); aspect-ratio: 1 / 2; box-sizing: content-box; border: clamp(5px, .6vw, 9px) solid var(--marino); }
+.tira .marco { height: var(--alto); flex: none; }
+.tira video { height: 100%; object-fit: cover; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tira { animation: correr linear both; animation-timeline: scroll(); animation-range: 0 110vh; }
+    @keyframes correr { from { transform: translateX(5vw); } to { transform: translateX(-9vw); } }
+  }
+}
+.pausa {
+  display: inline-flex; align-items: center; gap: .55rem; font: inherit; font-size: 1rem; color: inherit;
+  background: none; border: 0; padding: .5rem 0; margin-top: .75rem; cursor: pointer;
+}
+.pausa:hover { text-decoration: underline; text-underline-offset: .3em; }
+.pausa svg { fill: currentColor; }
+
+#proyectos { margin-top: clamp(3rem, 7vw, 6rem); }
+.proyecto { padding-block: clamp(3.5rem, 8vw, 7.5rem); }
+.proyecto-grilla { display: grid; gap: 2.5rem clamp(2.5rem, 5vw, 5.5rem); align-items: center; }
+.proyecto h2 { font-size: clamp(3rem, 7vw, 6.5rem); }
+.tipo { margin-top: .9rem; font-weight: 600; }
+.resumen { font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.35; margin-block: 1.5rem; max-width: 26em; text-wrap: pretty; }
+.detalle { display: grid; gap: .6rem; max-width: 34rem; }
+.stack { margin-top: 1.5rem; font-weight: 600; }
+.proyecto-video .celular { max-width: 21rem; }
+.de-magna { background: var(--magna); color: #111; }
+.de-magna .celular, .de-magna .pantalla { background: #fff; }
+.de-stock { background: var(--stock); color: #fff; }
+.de-latranquera { background: var(--tranquera); color: #fff4e6; }
+
+.otros { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.otros h2, .sobre h2, .contacto h2 { font-size: clamp(2.1rem, 4.2vw, 3.75rem); }
+.otros ul { display: grid; gap: 2rem 3rem; margin-top: 2rem; }
+.otros .enlace { font-size: 1.3rem; }
+.otros p { margin-top: .4rem; max-width: 26rem; }
+
+.sobre { background: var(--papel); padding-block: clamp(3.5rem, 8vw, 7rem); }
+.sobre-grilla { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.sobre-grilla img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; border-radius: 10px; }
+.sobre-texto > p { margin-top: 1.25rem; max-width: 38rem; }
+.sobre h3 { font-size: 1.3rem; font-weight: 600; margin-top: 3rem; }
+.filas { margin-top: 1rem; }
+.filas li { display: grid; gap: .1rem 2rem; padding-block: .9rem; border-top: 1px solid var(--linea); line-height: 1.4; }
+.cuando { color: var(--marino-suave); }
+
+.contacto { background: var(--marino); color: var(--niebla); padding-block: clamp(4rem, 9vw, 8rem); }
+.contacto p { margin-top: 1.25rem; max-width: 36rem; }
+.contacto .mail { display: inline-block; margin-top: 2rem; font-size: clamp(1.2rem, 4.6vw, 3.25rem); font-weight: 600; letter-spacing: -.02em; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+.contacto .acciones { max-width: none; }
+
+@media (min-width: 900px) {
+  .inicio-texto { grid-template-columns: 2fr 1fr; align-items: end; }
+  .proyecto-grilla { grid-template-columns: 5fr 7fr; }
+  .de-stock .proyecto-grilla { grid-template-columns: 7fr 5fr; }
+  .otros ul { grid-template-columns: repeat(3, 1fr); }
+  .sobre-grilla { grid-template-columns: 5fr 7fr; }
+  .sobre-grilla img { position: sticky; top: 2rem; }
+  .filas:not(.estudios) li { grid-template-columns: 13rem 1fr; }
+  .estudios { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+}
+@media (max-width: 899px) { .proyecto-video { order: -1; } .proyecto-video .celular { max-width: 15rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

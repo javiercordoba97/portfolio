@@ -1,3 +1,6 @@
 node_modules/
-dist/
-.parcel-cache
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel
