@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { contacto, formacion, otros, proyectos, recorrido, ui, type Idioma } from "@/lib/contenido"
+import { Navegacion } from "./navegacion"
 import { BotonPausa, Video } from "./videos"
 
 export function Sitio({ idioma: i }: { idioma: Idioma }) {
@@ -7,20 +8,25 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
   return (
     <>
       <a className="saltar" href="#proyectos">{t.saltar}</a>
-      <header className="barra ancho">
-        <a className="nombre" href={i === "es" ? "/" : "/en"}>{t.marca}</a>
-        <nav>
-          <a href="#proyectos">{t.nav.proyectos}</a>
-          <a href="#sobre">{t.nav.sobre}</a>
-          <a href="#contacto">{t.nav.contacto}</a>
+      <header className="cabecera">
+        <div className="barra ancho">
+          <a className="nombre" href={i === "es" ? "/" : "/en"}>{t.marca}</a>
+          <Navegacion
+            etiqueta={t.nav.etiqueta}
+            secciones={[
+              ...proyectos.map((p) => ({ id: p.id, texto: p.nombre })),
+              { id: "perfil", texto: t.nav.perfil },
+              { id: "contacto", texto: t.nav.contacto },
+            ]}
+          />
           <a className="idioma" href={i === "es" ? "/en" : "/"} hrefLang={i === "es" ? "en" : "es"} lang={i === "es" ? "en" : "es"}>
             {t.otroIdioma}
           </a>
-        </nav>
+        </div>
       </header>
 
       <main>
-        <section className="ancho inicio">
+        <section className="ancho inicio" data-tema="inicio">
           <div className="inicio-texto">
             <h1>{t.hola}</h1>
             <p className="rol">{t.rol}</p>
@@ -36,17 +42,19 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
         </section>
 
         <section id="proyectos" aria-labelledby="titulo-proyectos">
-          <h2 id="titulo-proyectos" className="ancho">{t.proyectosTitulo}</h2>
-          <nav className="indice" aria-labelledby="titulo-proyectos">
-            {proyectos.map((p) => (
-              <a key={p.id} href={`#${p.id}`} className={`de-${p.id}`}>
-                <strong>{p.nombre}</strong>
-                <span>{p.tipo[i]}</span>
-              </a>
-            ))}
-          </nav>
+          <div data-tema="inicio">
+            <h2 id="titulo-proyectos" className="ancho">{t.proyectosTitulo}</h2>
+            <nav className="indice" aria-labelledby="titulo-proyectos">
+              {proyectos.map((p) => (
+                <a key={p.id} href={`#${p.id}`} className={`de-${p.id}`}>
+                  <strong>{p.nombre}</strong>
+                  <span>{p.tipo[i]}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
           {proyectos.map((p) => (
-            <article key={p.id} id={p.id} className={`proyecto de-${p.id}`}>
+            <article key={p.id} id={p.id} className="proyecto" data-tema={p.id}>
               <div className="ancho">
                 <div className="proyecto-texto">
                   <div>
@@ -80,7 +88,7 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
           ))}
         </section>
 
-        <section className="ancho otros">
+        <section className="ancho otros" data-tema="inicio">
           <h2>{t.otros}</h2>
           <ul>
             {otros.map((o) => (
@@ -92,34 +100,53 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
           </ul>
         </section>
 
-        <section id="sobre" className="sobre">
-          <div className="ancho sobre-grilla">
-            <div className="sobre-texto">
-              <h2>{t.sobreTitulo}</h2>
-              {t.sobre.map((s) => <p key={s}>{s}</p>)}
+        <section id="perfil" className="perfil" data-tema="perfil">
+          <div className="ancho">
+            <h2>{t.nav.perfil}</h2>
+            <div className="perfil-inicio">
+              <p className="frase">{t.perfil.frase}</p>
+              <div>{t.perfil.texto.map((s) => <p key={s}>{s}</p>)}</div>
             </div>
-            <div>
-              <h3>{t.recorrido}</h3>
-              <ol className="filas">
-                {recorrido.map((r) => (
-                  <li key={r.donde.es}>
-                    <span className="cuando">{r.cuando[i]}</span>
-                    <span><strong>{r.que[i]}</strong><br />{r.donde[i]}</span>
-                  </li>
-                ))}
-              </ol>
-              <h3>{t.formacion}</h3>
-              <ul className="filas estudios">
-                {formacion.map((f) => (
-                  <li key={f.que.es}><span><strong>{f.que[i]}</strong><br />{f.donde[i]}</span></li>
-                ))}
-              </ul>
+
+            <h3>{t.perfil.comoTitulo}</h3>
+            <ol className="pasos">
+              {t.perfil.como.map((c) => (
+                <li key={c.que}><strong>{c.que}</strong><p>{c.texto}</p></li>
+              ))}
+            </ol>
+
+            <div className="perfil-grilla">
+              <div>
+                <h3>{t.recorrido}</h3>
+                <ol className="filas">
+                  {recorrido.map((r) => (
+                    <li key={r.donde.es}>
+                      <span>{r.cuando[i]}</span>
+                      <span><strong>{r.que[i]}</strong><br />{r.donde[i]}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <h3>{t.perfil.conTitulo}</h3>
+                <ul className="filas">
+                  {t.perfil.con.map((c) => (
+                    <li key={c.que}><span>{c.que}</span><strong>{c.texto}</strong></li>
+                  ))}
+                </ul>
+                <h3>{t.formacion}</h3>
+                <ul className="filas">
+                  {formacion.map((f) => (
+                    <li key={f.que.es}><span>{f.donde[i]}</span><strong>{f.que[i]}</strong></li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer id="contacto" className="contacto">
+      <footer id="contacto" className="contacto" data-tema="contacto">
         <div className="ancho">
           <h2>{t.contactoTitulo}</h2>
           <p>{t.contactoTexto}</p>
