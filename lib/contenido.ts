@@ -219,7 +219,7 @@ export const ui = {
   es: {
     titulo: "Javier Córdoba, desarrollador full stack jr con IA",
     descripcion:
-      "Construyo software para e-commerce dirigiendo agentes de IA. Next.js, React, TypeScript, Node.js y Claude Code. Buenos Aires.",
+      "Soluciones para empresas de distintos sectores, combinando desarrollo e IA. Next.js, React, TypeScript, Node.js y Claude Code. Buenos Aires.",
     saltar: "Ir al contenido",
     nav: { etiqueta: "Secciones", proyectos: "Proyectos", perfil: "Perfil", contacto: "Contacto" },
     otroIdioma: "English",
@@ -227,8 +227,8 @@ export const ui = {
     hola: "Hola, soy Javier Córdoba",
     rol: "Desarrollador Full Stack Jr con IA",
     intro: [
-      "Construyo software para e-commerce dirigiendo agentes de IA. Hoy lo hago en Joog, con una tienda online y una app de control de stock.",
-      "Antes trabajé en tesorería y administración, así que entiendo el problema del negocio antes de pensar en el código.",
+      "Brindo soluciones a empresas de distintos sectores combinando desarrollo e IA: defino el problema y las reglas del negocio, reviso lo que generan los agentes y lo pruebo antes de publicarlo.",
+      "Trabajé en finanzas, administración pública y comercio, así que entiendo los procesos que después automatizo.",
     ],
     proyectosTitulo: "Mis proyectos",
     cv: "Descargar CV",
@@ -238,7 +238,7 @@ export const ui = {
     otros: "Más proyectos",
     otrosTipo: "Tres trabajos anteriores",
     baraja: {
-      conMouse: "Pasá el mouse para dar vuelta las cartas y apretá una para abrirla.",
+      conMouse: "Pasá el mouse por una carta para verla de cerca y apretala para abrirla.",
       conDedo: "Deslizá para cambiar de carta y tocá la que está dada vuelta para abrirla.",
       abrir: "Abrir",
       cerrar: "Volver a las cartas",
@@ -276,7 +276,7 @@ export const ui = {
   en: {
     titulo: "Javier Córdoba, junior full stack developer, AI-assisted",
     descripcion:
-      "I build e-commerce software by directing AI agents. Next.js, React, TypeScript, Node.js and Claude Code. Buenos Aires.",
+      "Solutions for companies in different sectors, combining development and AI. Next.js, React, TypeScript, Node.js and Claude Code. Buenos Aires.",
     saltar: "Skip to content",
     nav: { etiqueta: "Sections", proyectos: "Projects", perfil: "Profile", contacto: "Contact" },
     otroIdioma: "Español",
@@ -284,8 +284,8 @@ export const ui = {
     hola: "Hi, I'm Javier Córdoba",
     rol: "Junior Full Stack Developer, AI-assisted",
     intro: [
-      "I build e-commerce software by directing AI agents. Today I do it at Joog, with an online store and a stock control app.",
-      "I worked in treasury and administration before, so I understand the business problem before I think about code.",
+      "I deliver solutions for companies in different sectors by combining development and AI: I define the problem and the business rules, review what the agents produce, and test it before it ships.",
+      "I have worked in finance, public administration and commerce, so I understand the processes I automate.",
     ],
     proyectosTitulo: "My projects",
     cv: "Download CV",
@@ -295,7 +295,7 @@ export const ui = {
     otros: "More projects",
     otrosTipo: "Three earlier builds",
     baraja: {
-      conMouse: "Move the mouse over the cards to turn them, and click one to open it.",
+      conMouse: "Move the mouse over a card to see it up close, and click it to open.",
       conDedo: "Swipe to change cards, and tap the one facing you to open it.",
       abrir: "Open",
       cerrar: "Back to the cards",

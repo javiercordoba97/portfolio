@@ -87,13 +87,19 @@ h2 { color: var(--acento); transition: color .45s; }
 .carta {
   position: absolute; left: 50%; bottom: 1.5rem; width: var(--carta); aspect-ratio: 5 / 7; margin-left: calc(var(--carta) / -2);
   transform-origin: 50% 130%; z-index: var(--i);
-  transform: translateX(calc((var(--lugar) * var(--paso) + var(--lado) * .06) * var(--carta))) rotate(calc(var(--lugar) * 5deg));
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  transform: translateX(calc(var(--lugar) * var(--paso) * var(--carta))) rotate(calc(var(--lugar) * 5deg));
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
 }
-.carta[data-activa] { z-index: 9; transform: translateX(calc(var(--lugar) * var(--paso) * var(--carta))) translateY(-.75rem) scale(1.03); }
+/* Con una carta elegida, las demás se abren y quedan atrás, más apagadas. */
+.mazo[data-presenta] { cursor: pointer; }
+.mazo[data-presenta] .carta { z-index: calc(8 - var(--afuera)); transform: translateX(calc((var(--lugar) * var(--paso) + var(--lado) * var(--apertura)) * var(--carta))) rotate(calc(var(--lugar) * 6deg)) scale(.94); }
+.mazo[data-presenta] .carta:not([data-activa]) .giro { filter: brightness(.55); }
+.mazo[data-presenta] .carta[data-activa] { z-index: 9; transform: translateY(7.5%) scale(var(--escala)); }
+.con-mouse { transition: opacity .3s; }
+.proyectos:has([data-presenta]) .con-mouse { opacity: 0; }
 .carta button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; border-radius: 18px; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
 .carta button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 7px #05080f; outline-offset: 0; }
-.giro { display: block; position: relative; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
+.giro { display: block; position: relative; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .7, .2, 1), filter .4s; }
 .carta[data-activa] .giro { transform: rotateY(180deg); }
 .cara { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 14px 30px -12px rgb(0 0 0 / .7); }
 .cara strong { font-size: calc(var(--carta) * .125); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
@@ -186,6 +192,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .con-mouse { display: none; }
   .con-dedo { display: block; }
   .mazo { --carta: min(76vw, 22rem, (100svh - 17rem) / 1.4); touch-action: pan-y; }
-  .carta { z-index: calc(8 - var(--lejos)); transform: translateX(calc((var(--i) - var(--activa)) * var(--carta) * .3)) rotate(calc((var(--i) - var(--activa)) * 6deg)); }
-  .carta[data-activa] { transform: translateY(-1rem); }
+  .mazo .carta, .mazo[data-presenta] .carta { z-index: calc(8 - var(--lejos)); transform: translateX(calc((var(--i) - var(--activa)) * var(--carta) * .3)) rotate(calc((var(--i) - var(--activa)) * 6deg)); }
+  .mazo[data-presenta] .carta[data-activa] { transform: translateY(-1rem); }
 }

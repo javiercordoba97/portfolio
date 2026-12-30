@@ -15,8 +15,24 @@ export type Carta = {
 }
 type Textos = { abrir: string; cerrar: string; siguiente: string }
 
-/** Distancia entre una carta y la siguiente, en anchos de carta. */
+// Medidas de la baraja, en anchos de carta y contando desde el centro.
+/** Distancia entre una carta y la siguiente cuando no hay ninguna elegida. */
 const PASO = 0.6
+/** La carta elegida se agranda en el centro y ocupa esto hacia cada lado. */
+const ESCALA = 1.22
+const CENTRO = ESCALA / 2
+/** Cuánto se corren las demás hacia afuera para dejarle lugar. */
+const APERTURA = 0.18
+/** Al abrirse la baraja las cartas se corren: este movimiento del mouse todavía no cambia la elección. */
+const TOLERANCIA = 0.2
+/** Lo que hay que quedarse sobre otra carta para cambiar, en milisegundos. */
+const ESPERA = 110
+/** Para la primera carta se espera a que el mouse frene, pero no más que esto. */
+const FRENO = 50
+const FRENO_MAXIMO = 220
+
+/** Sin mouse o en pantallas angostas la baraja se maneja a toques. */
+const aToques = () => matchMedia("(hover: none), (max-width: 699px)").matches
 
 const sinMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -78,7 +94,7 @@ export function Baraja({ cartas, textos }: { cartas: Carta[]; textos: Textos }) 
     if (leer() >= 0) {
       document.getElementById("proyectos")?.scrollIntoView({ behavior: "instant" })
       mostrar(leer(), false)
-    } else if (matchMedia("(hover: none)").matches) {
+    } else if (aToques()) {
       setActiva(0)
     }
     addEventListener("popstate", alVolver)
@@ -88,22 +104,81 @@ export function Baraja({ cartas, textos }: { cartas: Carta[]; textos: Textos }) 
   useEffect(() => elegirCarta(cartas[abierta ?? activa ?? -1]?.id ?? null), [cartas, abierta, activa])
 
   // Con el mouse, la carta se elige por la posición y no por el elemento que
-  // está debajo: como las cartas se mueven, de la otra forma titilarían.
+  // está debajo: como la elegida se va al centro, de la otra forma titilaría.
+  const ultima = useRef<number | null>(null)
+  const bajoMouse = useRef<number | null>(null)
+  useEffect(() => {
+    ultima.current = activa
+  }, [activa])
   useEffect(() => {
     if (abierta !== null) return
+    let espera: ReturnType<typeof setTimeout> | undefined
+    let esperada: number | null = null
+    let origen = Infinity // dónde estaba el mouse al elegir la primera carta
+    let entrada = 0 // cuándo entró el mouse a la baraja
+    let anterior = 0
+    const olvidar = () => {
+      clearTimeout(espera)
+      esperada = null
+    }
+    const elegir = (i: number | null, x: number) => {
+      olvidar()
+      origen = ultima.current === null ? x : Infinity
+      ultima.current = bajoMouse.current = i
+      setActiva(i)
+      // El foco que quedó en otra carta ya no corresponde.
+      const foco = botones.current.findIndex((b) => b === document.activeElement)
+      if (i !== null && foco >= 0 && foco !== i) botones.current[foco]?.blur()
+    }
     const mover = (e: PointerEvent) => {
       const m = mazo.current
-      if (e.pointerType !== "mouse" || !m) return
+      if (e.pointerType !== "mouse" || !m || aToques()) return
       const r = m.getBoundingClientRect()
       const ancho = (m.firstElementChild as HTMLElement).offsetWidth
-      const x = (e.clientX - r.left - r.width / 2) / ancho // en cartas, desde el centro
-      const afuera = e.clientY < r.top || e.clientY > r.bottom || Math.abs(x) > PASO * medio + 0.65
-      if (afuera) return setActiva(null)
-      const i = Math.floor((x + 0.5 + PASO * medio) / PASO)
-      setActiva(Math.min(cartas.length - 1, Math.max(0, i)))
+      const x = (e.clientX - r.left - r.width / 2) / ancho
+      const haciaElCentro = Math.abs(x) < Math.abs(anterior)
+      anterior = x
+      const actual = ultima.current
+      const borde = PASO * medio + 0.55 + (actual === null ? 0 : APERTURA)
+      // La carta presentada sobresale por arriba de la baraja.
+      const arriba = r.top - (actual !== null && Math.abs(x) <= CENTRO ? ancho * 0.3 : 0)
+      if (e.clientY < arriba || e.clientY > r.bottom || Math.abs(x) > borde) {
+        entrada = 0
+        olvidar()
+        if (actual !== null) elegir(null, x)
+        return
+      }
+      if (actual === null) {
+        const i = Math.floor((x + 0.5 + PASO * medio) / PASO)
+        const primera = Math.min(cartas.length - 1, Math.max(0, i))
+        bajoMouse.current = primera
+        entrada ||= e.timeStamp
+        olvidar()
+        if (e.timeStamp - entrada > FRENO_MAXIMO) return elegir(primera, x)
+        espera = setTimeout(() => elegir(primera, x), FRENO)
+        return
+      }
+      // Con una carta presentada, a cada lado asoman las demás: la de más al
+      // centro tapa a la de afuera.
+      let i = actual
+      if (Math.abs(x) > CENTRO && Math.abs(x - origen) > TOLERANCIA) {
+        const desdeElCentro = Math.floor(Math.max(0, Math.abs(x) - 0.5 - APERTURA) / PASO + 0.5)
+        const cercana = x < 0 ? Math.ceil(medio) - 1 - desdeElCentro : Math.floor(medio) + 1 + desdeElCentro
+        i = Math.min(cartas.length - 1, Math.max(0, cercana))
+      }
+      bajoMouse.current = i
+      if (i === actual) return olvidar()
+      // Si va camino a la carta del centro, pasa por arriba de otras sin elegirlas.
+      if (i === esperada && !haciaElCentro) return
+      olvidar()
+      esperada = i
+      espera = setTimeout(() => elegir(i, x), ESPERA)
     }
     addEventListener("pointermove", mover)
-    return () => removeEventListener("pointermove", mover)
+    return () => {
+      removeEventListener("pointermove", mover)
+      clearTimeout(espera)
+    }
   }, [abierta, cartas.length, medio])
 
   const abrir = (i: number) => {
@@ -126,9 +201,15 @@ export function Baraja({ cartas, textos }: { cartas: Carta[]; textos: Textos }) 
       <ul
         ref={mazo}
         className="mazo"
-        style={{ "--activa": activa ?? medio, "--paso": PASO } as CSSProperties}
+        data-presenta={activa !== null || undefined}
+        style={{ "--activa": activa ?? medio, "--paso": PASO, "--escala": ESCALA, "--apertura": APERTURA } as CSSProperties}
+        onClick={(e) => {
+          // Con el mouse vale cualquier lugar de la baraja, también el hueco que dejó la carta.
+          const i = bajoMouse.current ?? activa
+          if (e.detail > 0 && toque.current && !toque.current.tactil && i !== null) abrir(i)
+        }}
         onPointerDown={(e) => {
-          toque.current = { x: e.clientX, tactil: e.pointerType !== "mouse", activa }
+          toque.current = { x: e.clientX, tactil: e.pointerType !== "mouse" || aToques(), activa }
         }}
         onPointerUp={(e) => {
           const t = toque.current
@@ -143,7 +224,7 @@ export function Baraja({ cartas, textos }: { cartas: Carta[]; textos: Textos }) 
             key={c.id}
             className={`carta de-${c.id}`}
             data-activa={activa === i || undefined}
-            style={{ "--i": i, "--lugar": i - medio, "--lejos": Math.abs(i - (activa ?? 0)), "--lado": activa === null ? 0 : Math.sign(i - activa) } as CSSProperties}
+            style={{ "--i": i, "--lugar": i - medio, "--lejos": Math.abs(i - (activa ?? 0)), "--lado": Math.sign(i - medio), "--afuera": Math.floor(Math.abs(i - medio)) } as CSSProperties}
           >
             <button
               ref={(b) => { botones.current[i] = b }}
@@ -153,9 +234,8 @@ export function Baraja({ cartas, textos }: { cartas: Carta[]; textos: Textos }) 
               onFocus={(e) => e.currentTarget.matches(":focus-visible") && setActiva(i)}
               onClick={(e) => {
                 const t = toque.current
-                toque.current = null
                 if (e.detail === 0 || !t) return abrir(i)
-                if (!t.tactil) return abrir(activa ?? i)
+                if (!t.tactil) return // lo resuelve el click de la baraja
                 if (Math.abs(e.clientX - t.x) >= 40) return
                 if (t.activa === i) abrir(i)
                 else setActiva(i)
