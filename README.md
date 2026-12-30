@@ -15,6 +15,7 @@ npm run build
 - **Imágenes de cada proyecto:** `public/imagenes/<proyecto>.jpg`. La página `/stock` usa además `stock-producto.jpg`.
 - **Foto:** `public/javier.jpg`.
 - **CV:** los dos PDF de `public/`.
-- **Colores y letra:** al principio de `app/estilos.css`. Cada sección tiene su tema, y todo el sitio toma los colores de la que se está mirando (`components/navegacion.tsx`).
+- **Colores y letra:** al principio de `app/estilos.css`. Cada sección tiene su tema, y todo el sitio toma los colores de la que se está mirando (`lib/tema.ts`).
+- **Baraja de proyectos:** `components/baraja.tsx`. Cada carta se da vuelta con el mouse (o al deslizar, en el celular) y al apretarla se expande. La carta abierta queda en la dirección, por ejemplo `/#stock`.
 
 Los videos se grabaron desde el código real de cada proyecto. El de Stock usa productos de ejemplo.

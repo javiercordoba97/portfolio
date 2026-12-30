@@ -221,7 +221,7 @@ export const ui = {
     descripcion:
       "Construyo software para e-commerce dirigiendo agentes de IA. Next.js, React, TypeScript, Node.js y Claude Code. Buenos Aires.",
     saltar: "Ir al contenido",
-    nav: { etiqueta: "Secciones", perfil: "Perfil", contacto: "Contacto" },
+    nav: { etiqueta: "Secciones", proyectos: "Proyectos", perfil: "Perfil", contacto: "Contacto" },
     otroIdioma: "English",
     marca: "Portfolio de Javier Córdoba",
     hola: "Hola, soy Javier Córdoba",
@@ -235,7 +235,15 @@ export const ui = {
     escribime: "Escribirme",
     pausar: "Pausar videos",
     reproducir: "Reproducir videos",
-    otros: "También hice",
+    otros: "Más proyectos",
+    otrosTipo: "Tres trabajos anteriores",
+    baraja: {
+      conMouse: "Pasá el mouse para dar vuelta las cartas y apretá una para abrirla.",
+      conDedo: "Deslizá para cambiar de carta y tocá la que está dada vuelta para abrirla.",
+      abrir: "Abrir",
+      cerrar: "Volver a las cartas",
+      siguiente: "Siguiente",
+    },
     perfil: {
       frase: "La IA escribe código. Yo decido qué se construye y respondo por el resultado.",
       texto: [
@@ -270,7 +278,7 @@ export const ui = {
     descripcion:
       "I build e-commerce software by directing AI agents. Next.js, React, TypeScript, Node.js and Claude Code. Buenos Aires.",
     saltar: "Skip to content",
-    nav: { etiqueta: "Sections", perfil: "Profile", contacto: "Contact" },
+    nav: { etiqueta: "Sections", proyectos: "Projects", perfil: "Profile", contacto: "Contact" },
     otroIdioma: "Español",
     marca: "Javier Córdoba's portfolio",
     hola: "Hi, I'm Javier Córdoba",
@@ -284,7 +292,15 @@ export const ui = {
     escribime: "Email me",
     pausar: "Pause videos",
     reproducir: "Play videos",
-    otros: "Also built",
+    otros: "More projects",
+    otrosTipo: "Three earlier builds",
+    baraja: {
+      conMouse: "Move the mouse over the cards to turn them, and click one to open it.",
+      conDedo: "Swipe to change cards, and tap the one facing you to open it.",
+      abrir: "Open",
+      cerrar: "Back to the cards",
+      siguiente: "Next",
+    },
     perfil: {
       frase: "AI writes code. I decide what gets built and answer for the result.",
       texto: [

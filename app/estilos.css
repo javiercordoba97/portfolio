@@ -1,6 +1,7 @@
 /* Los colores de todo el sitio salen de estas cinco variables. Cada tema las
-   redefine, y components/navegacion.tsx elige el tema según la sección que se
-   está mirando. */
+   redefine, y components/navegacion.tsx y
+   components/baraja.tsx eligen el tema según la sección y la carta que se
+   están mirando (lib/tema.ts). */
 :root {
   --fondo: #e9eef1;
   --tinta: #15233b;
@@ -13,6 +14,7 @@
 .de-magna, [data-tema="magna"]:root { --fondo: #ffcc00; --tinta: #111; --acento: #111; --boton: #111; --sobre-boton: #fff; }
 .de-stock, [data-tema="stock"]:root { --fondo: #1d4ed8; --tinta: #fff; --acento: #fff; --boton: #fff; --sobre-boton: #111; }
 .de-latranquera, [data-tema="latranquera"]:root { --fondo: #5a3423; --tinta: #fff4e6; --acento: #fff4e6; --boton: #fff4e6; --sobre-boton: #2c1810; }
+.de-otros, [data-tema="otros"]:root { --fondo: #14574a; --tinta: #eefaf6; --acento: #eefaf6; --boton: #eefaf6; --sobre-boton: #0c362e; }
 [data-tema="perfil"]:root { --fondo: #7b2138; --tinta: #fdeef1; --acento: #fdeef1; --boton: #fdeef1; --sobre-boton: #4d1021; }
 [data-tema="contacto"]:root { --fondo: #15233b; --tinta: #e9eef1; --acento: #e9eef1; --boton: #e9eef1; --sobre-boton: #15233b; }
 * { box-sizing: border-box; margin: 0; }
@@ -67,16 +69,52 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1; text-wrap: 
 .pausa:hover { text-decoration: underline; text-underline-offset: .3em; }
 .pausa svg { fill: currentColor; }
 
-#titulo-proyectos { font-size: clamp(2.1rem, 4.2vw, 3.75rem); margin-bottom: 1.5rem; }
-/* El índice adelanta el color que después ocupa toda la sección. */
-.indice { display: grid; }
-.indice a { background: var(--fondo); color: var(--tinta); padding: clamp(1.1rem, 2vw, 1.75rem) var(--margen); text-decoration: none; }
-.indice strong { display: block; font-size: clamp(1.5rem, 2.4vw, 2.25rem); letter-spacing: -.03em; line-height: 1.15; }
-.indice a:hover strong { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 2px; }
-.indice a:focus-visible { outline-offset: -6px; }
-.proyecto { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+/* La baraja. --lugar es la posición de cada carta contando desde el centro. */
+.proyectos { overflow-x: clip; padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); }
+.proyectos-titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; }
+.proyectos-titulo h2 { font-size: clamp(2.1rem, 4.2vw, 3.75rem); }
+.con-dedo { display: none; }
+.mazo {
+  --carta: clamp(14rem, min(24vw, (100svh - 19rem) / 1.4), 23rem);
+  position: relative; height: calc(var(--carta) * 1.4 + 6rem);
+  margin: 0 auto; perspective: 1600px;
+}
+.carta {
+  position: absolute; left: 50%; bottom: 1.5rem; width: var(--carta); aspect-ratio: 5 / 7; margin-left: calc(var(--carta) / -2);
+  transform-origin: 50% 130%; z-index: var(--i);
+  transform: translateX(calc((var(--lugar) * var(--paso) + var(--lado) * .16) * var(--carta))) rotate(calc(var(--lugar) * 7deg));
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+.carta[data-activa] { z-index: 9; transform: translateX(calc(var(--lugar) * var(--paso) * var(--carta))) translateY(-1.75rem) scale(1.05); }
+.carta button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; border-radius: 18px; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
+.carta button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 7px #15233b; outline-offset: 0; }
+.giro { display: block; position: relative; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
+.carta[data-activa] .giro { transform: rotateY(180deg); }
+.cara { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 2px rgb(10 20 40 / .35), 0 14px 30px -12px rgb(10 20 40 / .45); }
+.cara strong { font-size: calc(var(--carta) * .125); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.frente { background: var(--fondo); color: var(--tinta); padding: calc(var(--carta) * .08); line-height: 1.3; }
+.frente span { margin-top: .6rem; max-width: 11rem; }
+.invertido { margin-top: auto; transform: rotate(180deg); }
+.dorso { background: #fff; color: #111; transform: rotateY(180deg); line-height: 1.35; }
+.dorso video { flex: 1 1 0; min-height: 0; object-fit: cover; object-position: top; }
+.dorso-texto { display: flex; flex-direction: column; flex: none; min-height: 46%; gap: .6rem; padding: calc(var(--carta) * .07); font-size: 1rem; }
+.sin-video .dorso-texto { flex: 1; }
+.sin-video .dorso-texto > span:not(.abrir) { white-space: pre-line; font-size: 1.3rem; line-height: 1.7; }
+.abrir { margin-top: auto; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+
+/* La carta expandida ocupa toda la pantalla. */
+.expandida { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--fondo); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain; }
+.expandida::backdrop { background: none; }
+html:has(dialog[open]) { overflow: hidden; }
+.expandida-barra { position: sticky; top: 0; z-index: 2; padding-block: 1rem; background: var(--fondo); }
+.expandida button { font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+.expandida-barra .boton { padding: .8rem 1.35rem; }
+.expandida .enlace { color: inherit; background: none; padding: 0; text-decoration-line: underline; }
+.expandida-pie { padding-block: 0 clamp(2.5rem, 5vw, 4rem); font-size: 1.3rem; }
+
+.proyecto { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem); }
 .proyecto-texto { display: grid; gap: 2rem clamp(2.5rem, 6vw, 6rem); }
-.proyecto h3 { font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+.proyecto h2, .otros h2 { font-size: clamp(3rem, 7vw, 6.5rem); }
 .tipo { margin-top: .9rem; font-weight: 600; }
 .resumen { font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.35; margin-top: 1.5rem; max-width: 26em; text-wrap: pretty; }
 .detalle { display: grid; gap: .6rem; max-width: 34rem; }
@@ -85,7 +123,7 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1; text-wrap: 
 .medios { display: grid; gap: clamp(1rem, 2vw, 1.75rem); margin-top: clamp(2.25rem, 4.5vw, 4rem); }
 
 .otros { padding-block: clamp(3.5rem, 7vw, 6rem); }
-.otros h2, .contacto h2 { font-size: clamp(2.1rem, 4.2vw, 3.75rem); }
+.contacto h2 { font-size: clamp(2.1rem, 4.2vw, 3.75rem); }
 .otros ul { display: grid; gap: 2rem 3rem; margin-top: 2rem; }
 .otros .enlace { font-size: 1.3rem; }
 .otros p { margin-top: .4rem; max-width: 26rem; }
@@ -122,7 +160,6 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1; text-wrap: 
 @media (min-width: 900px) {
   .paso { grid-template-columns: 4fr 8fr; }
   .inicio { grid-template-columns: 8fr 5fr; }
-  .indice { grid-template-columns: repeat(3, 1fr); }
   .proyecto-texto { grid-template-columns: 1fr 1fr; }
   .proyecto-texto > :last-child { align-self: end; }
   .medios { display: flex; }
@@ -135,7 +172,15 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1; text-wrap: 
 @media (max-width: 899px) {
   .medios .celular { width: 15rem; }
   .barra { flex-wrap: wrap; padding-block: .8rem .5rem; }
-  .barra nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .barra nav { order: 3; width: 100%; }
   [id] { scroll-margin-top: 5.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* Sin mouse la carta elegida queda en el centro y las demás asoman a los costados. */
+@media (hover: none), (max-width: 699px) {
+  .con-mouse { display: none; }
+  .con-dedo { display: block; }
+  .mazo { --carta: min(68vw, 19rem); touch-action: pan-y; }
+  .carta { z-index: calc(8 - var(--lejos)); transform: translateX(calc((var(--i) - var(--activa)) * var(--carta) * .3)) rotate(calc((var(--i) - var(--activa)) * 6deg)); }
+  .carta[data-activa] { transform: translateY(-1rem); }
+}

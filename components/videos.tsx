@@ -39,7 +39,7 @@ export function BotonPausa({ pausar, reproducir }: { pausar: string; reproducir:
   )
 }
 
-export function Video({ id, alt, formato }: { id: string; alt?: string; formato: "pantalla" | "celular" }) {
+export function Video({ id, alt, formato, quieto = false }: { id: string; alt?: string; formato: "pantalla" | "celular"; quieto?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
   const pausado = usePausado()
 
@@ -47,7 +47,7 @@ export function Video({ id, alt, formato }: { id: string; alt?: string; formato:
   useEffect(() => {
     const v = ref.current
     if (!v) return
-    if (pausado) {
+    if (pausado || quieto) {
       v.pause()
       return
     }
@@ -57,7 +57,7 @@ export function Video({ id, alt, formato }: { id: string; alt?: string; formato:
     )
     obs.observe(v)
     return () => obs.disconnect()
-  }, [pausado])
+  }, [pausado, quieto])
 
   return (
     <video
