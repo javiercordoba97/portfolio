@@ -1,34 +1,26 @@
 {
   "name": "javiercordoba-portfolio",
-  "version": "1.0.1",
-  "private": "true",
-  "description": "Portfolio of Javier Córdoba, Full Stack Developer",
-  "source": "src/index.html",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
-    "start": "parcel",
-    "build": "parcel build"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/javiercordoba97/portfolio"
-  },
-  "keywords": [],
-  "author": "Javier Córdoba",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/javiercordoba97/portfolio/issues"
-  },
-  "homepage": "https://javiercordoba-portfolio.vercel.app/",
-  "devDependencies": {
-    "@parcel/transformer-sass": "^2.8.2",
-    "parcel": "^2.8.2",
-    "prettier": "^2.8.1"
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
-    "@popperjs/core": "^2.11.6",
-    "bootstrap": "^5.2.3",
-    "jquery": "^3.6.3",
-    "popper.js": "^1.16.1",
-    "vanilla-tilt": "^1.8.0"
+    "@fontsource-variable/familjen-grotesk": "^6.0.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
   }
 }
