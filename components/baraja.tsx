@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { elegirCarta } from "@/lib/tema"
-import { Video } from "./videos"
+import { VideoCarta } from "./videos"
 
 export type Carta = {
   id: string
   nombre: string
   tipo: string
-  resumen: string
-  formato?: "pantalla" | "celular"
+  /** Con video, el reverso lo muestra. Sin video, muestra esta lista. */
+  lista?: string[]
   /** Lo que se ve cuando la carta se expande. */
   dentro: ReactNode
 }
@@ -167,11 +167,14 @@ export function Baraja({ cartas, textos }: { cartas: Carta[]; textos: Textos }) 
                   <span>{c.tipo}</span>
                   <strong className="invertido">{c.nombre}</strong>
                 </span>
-                <span className={c.formato ? "cara dorso" : "cara dorso sin-video"}>
-                  {c.formato && <Video id={c.id} formato={c.formato} quieto={activa !== i || abierta !== null} />}
+                <span className={c.lista ? "cara dorso con-lista" : "cara dorso"}>
+                  {c.lista ? (
+                    <span className="lista">{c.lista.map((l) => <span key={l}>{l}</span>)}</span>
+                  ) : (
+                    <VideoCarta id={c.id} girada={activa === i && abierta === null} />
+                  )}
                   <span className="dorso-texto">
                     <strong>{c.nombre}</strong>
-                    <span>{c.resumen}</span>
                     <span className="abrir">{textos.abrir}</span>
                   </span>
                 </span>

@@ -19,9 +19,14 @@ const suscribir = (f: () => void) => {
 }
 const leer = () => pausadoAMano ?? matchMedia(consulta).matches
 const usePausado = () => useSyncExternalStore(suscribir, leer, () => false)
+// El video de una carta arranca porque la persona la dio vuelta, así que se
+// reproduce aunque el sistema tenga las animaciones apagadas.
+const usePausadoAMano = () => useSyncExternalStore(suscribir, () => pausadoAMano ?? false, () => false)
 
-export function BotonPausa({ pausar, reproducir }: { pausar: string; reproducir: string }) {
-  const pausado = usePausado()
+export function BotonPausa({ pausar, reproducir, cartas = false }: { pausar: string; reproducir: string; cartas?: boolean }) {
+  const general = usePausado()
+  const aMano = usePausadoAMano()
+  const pausado = cartas ? aMano : general
   return (
     <button
       type="button"
@@ -39,7 +44,7 @@ export function BotonPausa({ pausar, reproducir }: { pausar: string; reproducir:
   )
 }
 
-export function Video({ id, alt, formato, quieto = false }: { id: string; alt?: string; formato: "pantalla" | "celular"; quieto?: boolean }) {
+export function Video({ id, alt, formato }: { id: string; alt?: string; formato: "pantalla" | "celular" }) {
   const ref = useRef<HTMLVideoElement>(null)
   const pausado = usePausado()
 
@@ -47,7 +52,7 @@ export function Video({ id, alt, formato, quieto = false }: { id: string; alt?: 
   useEffect(() => {
     const v = ref.current
     if (!v) return
-    if (pausado || quieto) {
+    if (pausado) {
       v.pause()
       return
     }
@@ -57,7 +62,7 @@ export function Video({ id, alt, formato, quieto = false }: { id: string; alt?: 
     )
     obs.observe(v)
     return () => obs.disconnect()
-  }, [pausado, quieto])
+  }, [pausado])
 
   return (
     <video
@@ -72,6 +77,41 @@ export function Video({ id, alt, formato, quieto = false }: { id: string; alt?: 
       {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
     >
       <source src={`/videos/${id}.mp4`} type="video/mp4" />
+    </video>
+  )
+}
+
+/** El video del reverso de una carta: se ve solo mientras está dada vuelta. */
+export function VideoCarta({ id, girada }: { id: string; girada: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const pausado = usePausadoAMano()
+
+  // Se descarga cuando la baraja se acerca a la pantalla, así al girar ya está listo.
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        v.preload = "auto"
+        obs.disconnect()
+      },
+      { rootMargin: "600px" },
+    )
+    obs.observe(v)
+    return () => obs.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (girada && !pausado) v.play().catch(() => {})
+    else v.pause()
+  }, [girada, pausado])
+
+  return (
+    <video ref={ref} muted loop playsInline preload="none" poster={`/videos/carta-${id}.jpg`} width={720} height={864} aria-hidden>
+      <source src={`/videos/carta-${id}.mp4`} type="video/mp4" />
     </video>
   )
 }

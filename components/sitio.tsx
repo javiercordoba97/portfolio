@@ -55,15 +55,13 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
                 id: p.id,
                 nombre: p.nombre,
                 tipo: p.tipo[i],
-                resumen: p.resumen[i],
-                formato: p.formato,
                 dentro: <Proyecto proyecto={p} idioma={i} />,
               })),
               {
                 id: "otros",
                 nombre: t.otros,
                 tipo: t.otrosTipo,
-                resumen: otros.map((o) => o.nombre).join("\n"),
+                lista: otros.map((o) => o.nombre),
                 dentro: (
                   <div className="otros">
                     <h2>{t.otros}</h2>
@@ -81,7 +79,7 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
             ]}
           />
           <div className="ancho">
-            <BotonPausa pausar={t.pausar} reproducir={t.reproducir} />
+            <BotonPausa cartas pausar={t.pausar} reproducir={t.reproducir} />
           </div>
         </section>
 
