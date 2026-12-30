@@ -12,6 +12,7 @@ npm run build
 
 - **Textos, proyectos, experiencia y links:** `lib/contenido.ts` (cada texto está en los dos idiomas).
 - **Videos:** `public/videos/<proyecto>.mp4` y su primera imagen `.jpg`. Pantalla: 1280 × 800. Celular: 600 × 1200. Sin sonido y de menos de 1 MB.
+- **Imágenes de cada proyecto:** `public/imagenes/<proyecto>.jpg`. La página `/stock` usa además `stock-producto.jpg`.
 - **Foto:** `public/javier.jpg`.
 - **CV:** los dos PDF de `public/`.
 - **Colores y letra:** al principio de `app/estilos.css`. El sitio es neutro y cada proyecto trae el color de su propia marca.
