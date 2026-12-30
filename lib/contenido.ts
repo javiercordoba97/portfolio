@@ -13,6 +13,8 @@ export const contacto = {
   },
 }
 
+const ambos = (href: string): Texto => ({ es: href, en: href })
+
 export type Proyecto = {
   id: "magna" | "stock" | "latranquera"
   nombre: string
@@ -22,7 +24,10 @@ export type Proyecto = {
   detalle: Record<Idioma, string[]>
   stack: string[]
   video: Texto
-  enlaces?: { texto: Texto; href: string }[]
+  // La imagen fija que acompaña al video. El archivo es public/imagenes/<id>.jpg
+  imagen: { alt: Texto; ancho: number; alto: number }
+  // El primero se muestra como botón.
+  enlaces: { texto: Texto; href: Texto }[]
 }
 
 export const proyectos: Proyecto[] = [
@@ -54,6 +59,12 @@ export const proyectos: Proyecto[] = [
       es: "Recorrido por Magna: portada, sección DJI, ficha de un producto y agregado al carrito.",
       en: "Magna walkthrough: home, DJI section, a product page and adding it to the cart.",
     },
+    imagen: {
+      alt: { es: "Magna en el celular: ficha de unos anteojos DJI.", en: "Magna on a phone: product page for DJI goggles." },
+      ancho: 780,
+      alto: 1560,
+    },
+    enlaces: [{ texto: { es: "Visitar la tienda", en: "Visit the store" }, href: ambos("https://magna-dun.vercel.app/") }],
   },
   {
     id: "stock",
@@ -83,6 +94,15 @@ export const proyectos: Proyecto[] = [
       es: "App de stock con datos de ejemplo: búsqueda de un producto e ingreso de 12 unidades.",
       en: "Stock app with sample data: finding a product and adding 12 units.",
     },
+    imagen: {
+      alt: {
+        es: "Panel web de stock con productos de ejemplo: cantidad de cada uno en verde, amarillo o rojo.",
+        en: "Stock web panel with sample products: each quantity in green, yellow or red.",
+      },
+      ancho: 1920,
+      alto: 1200,
+    },
+    enlaces: [{ texto: { es: "Ver la preview", en: "See the preview" }, href: { es: "/stock", en: "/en/stock" } }],
   },
   {
     id: "latranquera",
@@ -110,9 +130,14 @@ export const proyectos: Proyecto[] = [
       es: "La Tranquera: catálogo y una conversación con el chatbot sobre ponchos y mates.",
       en: "La Tranquera: the catalog and a chat conversation about ponchos and mates.",
     },
+    imagen: {
+      alt: { es: "El chat responde con precio, talles y stock de un poncho.", en: "The chat answers with a poncho's price, sizes and stock." },
+      ancho: 700,
+      alto: 900,
+    },
     enlaces: [
-      { texto: { es: "Ver el sitio", en: "Visit the site" }, href: "https://latranquera.vercel.app/" },
-      { texto: { es: "Ver el código", en: "View the code" }, href: "https://github.com/javiercordoba97/latranquera" },
+      { texto: { es: "Visitar el sitio", en: "Visit the site" }, href: ambos("https://latranquera.vercel.app/") },
+      { texto: { es: "Ver el código", en: "View the code" }, href: ambos("https://github.com/javiercordoba97/latranquera") },
     ],
   },
 ]
@@ -194,19 +219,23 @@ export const ui = {
     saltar: "Ir al contenido",
     nav: { proyectos: "Proyectos", sobre: "Sobre mí", contacto: "Contacto" },
     otroIdioma: "English",
-    frase: "Programo herramientas para el trabajo que conozco de adentro.",
-    bajada:
-      "Soy Javier Córdoba, desarrollador full stack junior en Buenos Aires. Hoy manejo el stock y las ventas de un e-commerce, y desarrollo la tienda y la app que lo ordenan.",
+    marca: "Portfolio de Javier Córdoba",
+    hola: "Hola, soy Javier Córdoba",
+    rol: "Desarrollador full stack junior en Buenos Aires",
+    intro: [
+      "Hoy trabajo en un e-commerce: manejo el stock y las ventas, y desarrollo la tienda online y la app que los ordenan.",
+      "Antes pasé por tesorería y administración. Hace tres años que armo proyectos con JavaScript, React y Node.js, y estudio Programación en la UTN.",
+    ],
+    proyectosTitulo: "Mis proyectos",
     cv: "Descargar CV",
     escribime: "Escribirme",
     pausar: "Pausar videos",
     reproducir: "Reproducir videos",
-    irA: "Ir al proyecto",
     otros: "También hice",
     sobreTitulo: "De la planilla al código",
     sobre: [
       "Trabajé en tesorería, en back office y en administración antes de dedicarme al desarrollo. Ahí aprendí a cuidar el dato y a notar qué tarea se repite de más.",
-      "Hace tres años que construyo proyectos con JavaScript, React y Node.js, y estudio la Tecnicatura Universitaria en Programación en la UTN. Hablo inglés avanzado (C1).",
+      "Hoy uso eso para programar: conozco el trabajo que la herramienta tiene que resolver. Hablo inglés avanzado (C1).",
     ],
     foto: "Javier Córdoba en la playa, de perfil y con anteojos de sol",
     recorrido: "Experiencia",
@@ -222,19 +251,23 @@ export const ui = {
     saltar: "Skip to content",
     nav: { proyectos: "Projects", sobre: "About", contacto: "Contact" },
     otroIdioma: "Español",
-    frase: "I build tools for work I know from the inside.",
-    bajada:
-      "I'm Javier Córdoba, a junior full stack developer in Buenos Aires. I run stock and sales for an e-commerce company, and I'm building the store and the app that keep them in order.",
+    marca: "Javier Córdoba's portfolio",
+    hola: "Hi, I'm Javier Córdoba",
+    rol: "Junior full stack developer in Buenos Aires",
+    intro: [
+      "I work at an e-commerce company, where I run stock and sales and build the online store and the app that keep them in order.",
+      "Before that I worked in treasury and administration. I have been building projects with JavaScript, React and Node.js for three years, and I study Programming at UTN.",
+    ],
+    proyectosTitulo: "My projects",
     cv: "Download CV",
     escribime: "Email me",
     pausar: "Pause videos",
     reproducir: "Play videos",
-    irA: "Go to project",
     otros: "Also built",
     sobreTitulo: "From spreadsheets to code",
     sobre: [
       "I worked in treasury, back office and administration before moving into development. That is where I learned to look after the data and to notice which task gets repeated too often.",
-      "I have been building projects with JavaScript, React and Node.js for three years, and I study Programming at UTN. I speak advanced English (C1).",
+      "I use that when I code: I know the work the tool has to solve. I speak advanced English (C1).",
     ],
     foto: "Javier Córdoba on the beach, in profile, wearing sunglasses",
     recorrido: "Experience",
@@ -242,5 +275,51 @@ export const ui = {
     contactoTitulo: "Looking for my next team",
     contactoTexto:
       "I'm interested in junior developer roles, and also in QA, data or functional analysis. In Buenos Aires or remote.",
+  },
+} as const
+
+// Página /stock: la app es privada, así que se muestra con capturas y datos inventados.
+export const previewStock = {
+  es: {
+    titulo: "Stock, preview de la app",
+    volver: "Volver al portfolio",
+    intro:
+      "La app y el panel son de uso interno, por eso no tienen un sitio público. Estas pantallas son las reales, cargadas con productos inventados.",
+    pasos: [
+      {
+        titulo: "En el depósito, desde el celular",
+        texto: "Se escanea el QR o se busca el producto, se carga la cantidad que llegó y el stock se actualiza. La app también avisa cuando quedan 2 unidades, 1 o ninguna.",
+      },
+      {
+        titulo: "En la oficina, desde el panel web",
+        texto: "La lista muestra cada producto en verde, amarillo o rojo según lo que queda, y marca las publicaciones pausadas que todavía tienen stock.",
+      },
+      {
+        titulo: "Cada unidad tiene su historia",
+        texto: "El stock es la suma de los movimientos: ventas, cancelaciones, ingresos y conteos, con fecha y responsable. Ningún número se pisa a mano.",
+      },
+    ],
+    altProducto: "Detalle de un producto de ejemplo: publicaciones de Mercado Libre e historial de movimientos.",
+  },
+  en: {
+    titulo: "Stock, app preview",
+    volver: "Back to the portfolio",
+    intro:
+      "The app and the panel are for internal use, so they have no public site. These are the real screens (in Spanish), filled with made-up products.",
+    pasos: [
+      {
+        titulo: "In the warehouse, on the phone",
+        texto: "Scan the QR code or search for the product, enter the quantity that arrived and the stock updates. The app also sends an alert when 2, 1 or no units are left.",
+      },
+      {
+        titulo: "In the office, on the web panel",
+        texto: "The list shows each product in green, yellow or red depending on what is left, and flags paused listings that still have stock.",
+      },
+      {
+        titulo: "Every unit has a history",
+        texto: "Stock is the sum of its movements: sales, cancellations, intake and counts, each with a date and a person. No number is overwritten by hand.",
+      },
+    ],
+    altProducto: "Detail of a sample product: Mercado Libre listings and movement history.",
   },
 } as const

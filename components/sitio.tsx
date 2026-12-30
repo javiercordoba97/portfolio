@@ -8,7 +8,7 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
     <>
       <a className="saltar" href="#proyectos">{t.saltar}</a>
       <header className="barra ancho">
-        <a className="nombre" href={i === "es" ? "/" : "/en"}>Javier Córdoba</a>
+        <a className="nombre" href={i === "es" ? "/" : "/en"}>{t.marca}</a>
         <nav>
           <a href="#proyectos">{t.nav.proyectos}</a>
           <a href="#sobre">{t.nav.sobre}</a>
@@ -20,57 +20,65 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
       </header>
 
       <main>
-        <section className="inicio">
-          <div className="ancho inicio-texto">
-            <h1>{t.frase}</h1>
-            <div>
-              <p>{t.bajada}</p>
-              <p className="acciones">
-                <a className="boton" href={contacto.cv[i]} download>{t.cv}</a>
-                <a className="enlace" href={`mailto:${contacto.email}`}>{t.escribime}</a>
-              </p>
-            </div>
+        <section className="ancho inicio">
+          <div className="inicio-texto">
+            <h1>{t.hola}</h1>
+            <p className="rol">{t.rol}</p>
+            {t.intro.map((s) => <p key={s}>{s}</p>)}
+            <p className="acciones">
+              <a className="boton" href={contacto.cv[i]} download>{t.cv}</a>
+              <a className="enlace" href={`mailto:${contacto.email}`}>{t.escribime}</a>
+              <a className="enlace" href={contacto.linkedin}>LinkedIn</a>
+              <a className="enlace" href={contacto.github}>GitHub</a>
+            </p>
           </div>
-          <div className="tira">
-            {proyectos.map((p) => (
-              <a key={p.id} href={`#${p.id}`} className={`marco ${p.formato}`} aria-label={`${t.irA} ${p.nombre}`}>
-                <Video id={p.id} formato={p.formato} />
-              </a>
-            ))}
-          </div>
-          <div className="ancho">
-            <BotonPausa pausar={t.pausar} reproducir={t.reproducir} />
-          </div>
+          <Image className="retrato" src="/javier.jpg" alt={t.foto} width={1200} height={1600} priority sizes="(min-width: 900px) 32vw, 90vw" />
         </section>
 
-        <div id="proyectos">
+        <section id="proyectos" aria-labelledby="titulo-proyectos">
+          <h2 id="titulo-proyectos" className="ancho">{t.proyectosTitulo}</h2>
+          <nav className="indice" aria-labelledby="titulo-proyectos">
+            {proyectos.map((p) => (
+              <a key={p.id} href={`#${p.id}`} className={`de-${p.id}`}>
+                <strong>{p.nombre}</strong>
+                <span>{p.tipo[i]}</span>
+              </a>
+            ))}
+          </nav>
           {proyectos.map((p) => (
-            <section key={p.id} id={p.id} className={`proyecto de-${p.id}`}>
-              <div className="ancho proyecto-grilla">
+            <article key={p.id} id={p.id} className={`proyecto de-${p.id}`}>
+              <div className="ancho">
                 <div className="proyecto-texto">
-                  <h2>{p.nombre}</h2>
-                  <p className="tipo">{p.tipo[i]}</p>
-                  <p className="resumen">{p.resumen[i]}</p>
-                  <ul className="detalle">
-                    {p.detalle[i].map((d) => <li key={d}>{d}</li>)}
-                  </ul>
-                  <p className="stack">{p.stack.join(", ")}</p>
-                  {p.enlaces && (
+                  <div>
+                    <h3>{p.nombre}</h3>
+                    <p className="tipo">{p.tipo[i]}</p>
+                    <p className="resumen">{p.resumen[i]}</p>
                     <p className="acciones">
-                      {p.enlaces.map((e) => <a key={e.href} className="enlace" href={e.href}>{e.texto[i]}</a>)}
+                      {p.enlaces.map((e, n) => (
+                        <a key={e.href.es} className={n ? "enlace" : "boton"} href={e.href[i]}>{e.texto[i]}</a>
+                      ))}
                     </p>
-                  )}
+                  </div>
+                  <div>
+                    <ul className="detalle">
+                      {p.detalle[i].map((d) => <li key={d}>{d}</li>)}
+                    </ul>
+                    <p className="stack">{p.stack.join(", ")}</p>
+                  </div>
                 </div>
-                <div className="proyecto-video">
+                <div className="medios">
                   <div className={`marco ${p.formato}`}>
                     <Video id={p.id} formato={p.formato} alt={p.video[i]} />
                   </div>
-                  <BotonPausa pausar={t.pausar} reproducir={t.reproducir} />
+                  <div className={`marco ${p.id === "magna" ? "celular" : "captura"}`} style={{ "--forma": p.imagen.ancho / p.imagen.alto } as React.CSSProperties}>
+                    <Image src={`/imagenes/${p.id}.jpg`} alt={p.imagen.alt[i]} width={p.imagen.ancho} height={p.imagen.alto} sizes="(min-width: 900px) 65vw, 90vw" />
+                  </div>
                 </div>
+                <BotonPausa pausar={t.pausar} reproducir={t.reproducir} />
               </div>
-            </section>
+            </article>
           ))}
-        </div>
+        </section>
 
         <section className="ancho otros">
           <h2>{t.otros}</h2>
@@ -86,10 +94,11 @@ export function Sitio({ idioma: i }: { idioma: Idioma }) {
 
         <section id="sobre" className="sobre">
           <div className="ancho sobre-grilla">
-            <Image src="/javier.jpg" alt={t.foto} width={1200} height={1600} sizes="(min-width: 900px) 34vw, 90vw" />
             <div className="sobre-texto">
               <h2>{t.sobreTitulo}</h2>
               {t.sobre.map((s) => <p key={s}>{s}</p>)}
+            </div>
+            <div>
               <h3>{t.recorrido}</h3>
               <ol className="filas">
                 {recorrido.map((r) => (
